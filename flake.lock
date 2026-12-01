@@ -41,11 +41,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1794159931,
-        "narHash": "sha256-8FeYntbHvTttemlzAacT5cscJa3B0MbVs59S+tWt/3c=",
+        "lastModified": 1796133066,
+        "narHash": "sha256-wD/j3SwFi97UiPY86xadosO1dSVns64aNbaDuJyl4F4=",
         "owner": "LordHerdier",
         "repo": "Dotfiles",
-        "rev": "da2bf3a274f7d13055a71a2a20e70f3ac242981f",
+        "rev": "04a40d7f52ca4dc891b0d4f89e820acc3a49f223",
         "type": "github"
       },
       "original": {
