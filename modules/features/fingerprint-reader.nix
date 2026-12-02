@@ -33,13 +33,21 @@
     });
   '';
 
-  security.pam.services = lib.genAttrs [ "sudo" "login" "polkit-1" ] (_: {
-    fprintAuth = true;
-    rules.auth.fprintd.args = [
-      "max-tries=1"
-      "timeout=3"
-    ];
-  });
+  security.pam.services =
+    lib.genAttrs [ "sudo" "polkit-1" ] (_: {
+      fprintAuth = true;
+      rules.auth.fprintd.args = [
+        "max-tries=1"
+        "timeout=3"
+      ];
+    })
+    // {
+      # greetd and TTY logins include "login". A fingerprint match there is
+      # `sufficient`, skipping pam_gnome_keyring, so the login keyring would
+      # never get the password to unlock. fprintAuth defaults to true when
+      # fprintd is enabled, hence the explicit false.
+      login.fprintAuth = false;
+    };
 
   environment.etc."polkit-1/actions/com.bitwarden.Bitwarden.policy" = {
     text = ''
