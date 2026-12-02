@@ -7,10 +7,8 @@
 { pkgs, ... }:
 
 {
-  hardware.logitech.wireless = {
-    enable = true;
-    enableGraphical = true; # installs solaar and its udev rules
-  };
-
   environment.systemPackages = [ pkgs.solaar ];
+  programs.solaar = {
+    enable = true;
+  };
 }
