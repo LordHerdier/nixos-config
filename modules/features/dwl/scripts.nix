@@ -100,6 +100,15 @@ let
       procps
     ];
 
+    music.deps = with pkgs; [
+      coreutils
+      fzf
+      gawk
+      gnugrep
+      libnotify
+      playerctl
+    ];
+
     # theme-set, which the appearance page calls, is not here: it comes from
     # the Home Manager profile, as the dwl-theme hook assumes.
     settings = {

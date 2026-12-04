@@ -149,6 +149,7 @@ Based on `config.def.h` with patch hunks merged in by hand. Notable settings:
   | `Super+V`       | Clipboard history (cliphist)                                                 |
   | `Super+.`       | Emoji picker                                                                 |
   | `Super+Alt+Tab` | Window switcher (wlrctl, `42-foreign-toplevel-management`)                   |
+  | `Super+Shift+M` | Music controller (`dwl-music`, MPRIS via playerctl)                          |
   | `Super+A`       | `wiremix` mixer                                                              |
   | `Super+/`       | Settings menu (`dwl-settings`)                                               |
   | `Super+H`       | Keybind cheat sheet                                                          |

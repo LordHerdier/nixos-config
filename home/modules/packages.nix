@@ -41,7 +41,8 @@
       lazydocker
       lazygit
       lazyrsync
-      mpv
+      # mpris exposes mpv to playerctl (dwl-music, the media keys).
+      (mpv.override { scripts = [ mpvScripts.mpris ]; })
       nerd-fonts.caskaydia-cove
       nmap
       nodejs

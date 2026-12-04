@@ -117,7 +117,8 @@ in
 
   config.home.packages = [
     pkgs.youtube-tui
-    pkgs.mpv
+    # mpv itself comes from home/modules/packages.nix (with the mpris script);
+    # a second one here would collide in the profile.
     # Also needed on PATH by the libmpv youtube-tui links for in-app audio.
     pkgs.yt-dlp
   ];

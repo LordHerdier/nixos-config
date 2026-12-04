@@ -18,6 +18,7 @@ case $name in
   clipboard)     set -- 120 30 dwl-clipboard ;;
   emoji)         set -- 80 24 dwl-emoji ;;
   mixer)         set -- 110 30 wiremix ;;
+  music)         set -- 72 13 dwl-music ;;
   network)       set -- 90 24 dwl-settings network ;;
   notifications) set -- 120 30 dwl-notifications ;;
   record)        set -- 72 8 dwl-record menu ;;

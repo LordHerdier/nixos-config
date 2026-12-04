@@ -292,6 +292,7 @@ static const Key keys[] = {
 	{ MODKEY,                    XKB_KEY_c,           spawn,            SHCMD("kitty zsh -i -c nvim") },
 	{ MODKEY,                    XKB_KEY_b,           spawn,            SHCMD("zen-beta") },
 	{ MODKEY,                    XKB_KEY_m,           spawn,            SHCMD("kitty zsh -i -c spotify_player") },
+	{ MODKEY|SHIFT,              XKB_KEY_m,           spawn,            MODAL("music") },
 	{ MODKEY,                    XKB_KEY_d,           spawn,            SHCMD("kitty zsh -i -c concord") },
 
 	/* Noctalia launchers */
