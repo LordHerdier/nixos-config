@@ -19,6 +19,7 @@
     ./modules/tmux
     ./modules/spotify-player.nix
     ./modules/wiremix.nix
+    ./modules/cmus.nix
     ./modules/youtube-tui
     ./modules/yazi.nix
     ./modules/case-insensitive-dirs.nix
