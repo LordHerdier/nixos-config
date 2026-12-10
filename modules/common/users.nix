@@ -12,6 +12,7 @@
           "wheel"
           "input"
           "video"
+          "cdrom"
         ];
         shell = pkgs.zsh;
       };
