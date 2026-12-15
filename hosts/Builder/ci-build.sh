@@ -55,14 +55,19 @@ failure_reason() {
     :
   elif line=$(grep -m1 -B1 'Reason: builder failed' "$log" | grep -m1 "Cannot build"); then
     :
-  elif line=$(grep -m1 '^error:' "$log"); then
+  elif line=$(grep -m1 -E '^error: *[^ ]' "$log"); then
+    :
+  # A traced error starts with a bare `error:` and puts the actual message
+  # in an indented `error: ...` line after the `… while ...` frames.
+  elif line=$(grep -E '^ +error: *[^ ]' "$log" | tail -n1) && [[ -n $line ]]; then
     :
   else
     echo "build failed"
     return
   fi
   # Drop the store path's hash and .drv suffix to leave a readable name.
-  sed -E "s#/nix/store/[a-z0-9]{32}-##; s#\.drv'?\.?\$##; s#'##g; s#^error: ##" <<<"$line"
+  line=$(sed -E "s#/nix/store/[a-z0-9]{32}-##; s#\.drv'?\.?\$##; s#'##g; s#^ *error: *##" <<<"$line")
+  echo "${line:-build failed}"
 }
 
 declare -A want # target name -> commit
