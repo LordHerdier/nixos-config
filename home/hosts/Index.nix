@@ -1,6 +1,11 @@
 # home/hosts/Index.nix
 
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   imports = [
     ../profiles/desktop-hyprland.nix
@@ -15,6 +20,9 @@
 
   my.easyeffects.enable = true;
   my.easyeffects.presets.enable = true;
+
+  # Native Aurral client for the homelab server -- see pkgs/aurral-desktop.
+  home.packages = [ pkgs.aurral-desktop ];
 
   # Index's GPG key (uploaded to GitHub). rivian imports this file too
   # (parts/hosts.nix) but doesn't have the key, hence the guard.
