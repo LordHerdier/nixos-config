@@ -37,6 +37,7 @@
         buildInputs = (old.buildInputs or [ ]) ++ [ libgit2 ];
       }))
       inputs.pluralspace-cli.packages.${pkgs.stdenv.hostPlatform.system}.default
+      jc
       jq
       lazydocker
       lazygit
