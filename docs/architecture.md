@@ -103,11 +103,13 @@ automatically; nothing else needs to know a new host exists.
 1. `hosts/<Name>/default.nix` importing `modules/profiles/server.nix` and
    one of `proxmox-vm.nix` / `proxmox-lxc.nix`, plus its features. if it
    needs runtime secrets, `modules/features/infisical-runner.nix`.
-2. no `home/hosts/` file — call `mkHost { ...; withHome = false; }`.
+2. no `home/hosts/` file — call `mkHost { ...; withHome = false; }`, or,
+   for a slim home-manager (e.g. `Notes`), pass `homeModules = [ ... ]`
+   instead of the default `home/charlotte.nix` + `home/hosts/<Name>.nix`.
 3. for a VM, build the image with
    `nix build .#nixosConfigurations.<Name>.config.system.build.VMA` and
    `qmrestore` it on twm (details in `proxmox-vm.nix`'s header).
-4. in `~/documents/code/inframanagement`, add the host to its network
+4. in `~/documents/inframanagement`, add the host to its network
    group **and** the `nixos` group in `inventory/hosts.yml`. every playbook
    that changes a host excludes `nixos`, so Ansible keeps the outside of
    the guest (vm/ct, caddy routes) and this repo owns the inside.

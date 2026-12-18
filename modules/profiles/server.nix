@@ -1,7 +1,7 @@
 # modules/profiles/server.nix — headless homelab server baseline
 #
 # For `mkHost { withHome = false; }` guests on twm. Ansible
-# (~/documents/code/inframanagement) owns the VM/CT from the outside (clone,
+# (~/documents/inframanagement) owns the VM/CT from the outside (clone,
 # resources, Caddy routes); everything inside is declared here and in the
 # host file. These hosts sit in Ansible's `nixos` inventory group, which
 # every mutating playbook skips.

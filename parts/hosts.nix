@@ -25,6 +25,12 @@ let
       # false for headless servers: no home-manager at all, so neither
       # charlotte's per-host home file nor extraHomeUsers is read.
       withHome ? true,
+      # charlotte's Home Manager modules. The full stack plus her per-host
+      # file by default; a slim host passes its own list instead.
+      homeModules ? [
+        ../home/charlotte.nix
+        (../home/hosts + "/${hostName}.nix")
+      ],
     }:
     nixpkgs.lib.nixosSystem {
       modules = [
@@ -60,12 +66,7 @@ let
           };
 
           home-manager.users = {
-            charlotte = {
-              imports = [
-                ../home/charlotte.nix
-                (../home/hosts + "/${hostName}.nix")
-              ];
-            };
+            charlotte.imports = homeModules;
           }
           // nixpkgs.lib.mapAttrs (_: modules: { imports = modules; }) extraHomeUsers;
         }
@@ -137,6 +138,13 @@ in
       hostName = "Pelican";
       hostPath = ../hosts/Pelican/default.nix;
       withHome = false;
+    };
+
+    # Writing box: ssh lands in nvim (LXC 304 on twm) -- see hosts/Notes.
+    "Notes" = mkHost {
+      hostName = "Notes";
+      hostPath = ../hosts/Notes/default.nix;
+      homeModules = [ ../home/notes.nix ];
     };
 
     # Headless build server (LXC on twm) -- see hosts/Builder.

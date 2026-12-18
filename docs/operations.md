@@ -10,9 +10,9 @@ sudo nixos-rebuild switch --flake /etc/nixos#$(hostname)
 sudo nixos-rebuild switch --flake /etc/nixos#Index
 ```
 
-the eight valid targets are the `nixosConfigurations` names in
+the nine valid targets are the `nixosConfigurations` names in
 `parts/hosts.nix`: `Pine`, `Index`, `Apthos`, `Charlie-Laptop`, `Nico`, `Work-Laptop`,
-`Pelican`, `Builder` — see [hosts.md](hosts.md). the two servers are deployed
+`Pelican`, `Builder`, `Notes` — see [hosts.md](hosts.md). the three servers are deployed
 remotely: `nh os switch --target-host root@<ip> -H <Name> /etc/nixos`.
 
 `nix.settings.warn-dirty = false` (`modules/common/nix.nix`) means

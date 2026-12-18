@@ -20,7 +20,7 @@
     ];
     environment = {
       CI_REPO = "LordHerdier/nixos-config";
-      CI_HOSTS = "Index Pine Apthos Charlie-Laptop Nico Work-Laptop Pelican";
+      CI_HOSTS = "Index Pine Apthos Charlie-Laptop Nico Work-Laptop Pelican Notes";
     };
 
     serviceConfig = {

@@ -65,6 +65,25 @@
       end
     '';
 
+  # Over ssh with no Wayland (the Notes LXC), copy through OSC 52 instead:
+  # the escape travels back to the local terminal (tmux passes it on with
+  # set-clipboard on). Paste comes from neovim's own unnamed register,
+  # since an OSC 52 read would query the terminal on every `p`.
+  config.vim.luaConfigRC.ssh-clipboard = # lua
+    ''
+      if vim.env.SSH_TTY and not vim.env.WAYLAND_DISPLAY and vim.fn.has("wsl") == 0 then
+        local osc52 = require("vim.ui.clipboard.osc52")
+        local function paste()
+          return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
+        end
+        vim.g.clipboard = {
+          name = "osc52",
+          copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+          paste = { ["+"] = paste, ["*"] = paste },
+        }
+      end
+    '';
+
   config.vim.luaConfigRC.pane-borders = # lua
     ''
       -- Global statusline. Inside tmux, vim-tpipeline sets this to 0 and

@@ -1,7 +1,7 @@
 # hosts
 
-eight `nixosConfigurations`, all built by the same `mkHost` function (see
-[architecture.md](architecture.md)); `Pelican` and `Builder` pass `withHome = false`. what follows is what each one
+nine `nixosConfigurations`, all built by the same `mkHost` function (see
+[architecture.md](architecture.md)); `Pelican` and `Builder` pass `withHome = false`, and `Notes` passes a slim `homeModules`. what follows is what each one
 actually turns on — the feature/profile names below are all under
 `modules/` unless noted, and link to [features.md](features.md) for
 detail on any one of them.
@@ -178,6 +178,25 @@ in `dmz_services` and `nixos`.
   the VM, so nothing changes in nix.
 - the bring-up order (infisical, image, disks, installer, node) is in the
   header of `hosts/Pelican/default.nix`.
+
+## notes
+
+**not a workstation** — a writing box: a nixos LXC (CT 304) on twm at
+`10.0.40.5` on the private VLAN, reached over the tailnet. 1 core, 1 GiB
+(+512 MiB swap), 16 GiB rootfs. `hosts/Notes/default.nix`; in
+inframanagement's inventory as `notes`, in `private` and `nixos`.
+
+- `profiles/server.nix` + `profiles/proxmox-lxc.nix`; network from the CT's
+  `net0`, as on builder. bring-up commands are in the host file's header.
+- `ssh charlotte@10.0.40.5` runs sshd's `ForceCommand`: a tmux session
+  `notes` (attach-or-create) running nvim in `~/notes`, so a dropped
+  connection reattaches to the same editor and `:q` disconnects. an explicit
+  command (scp/rsync/sftp/git, `ssh -t ... zsh`) bypasses it. root is
+  unaffected.
+- home-manager with `homeModules = [ ../home/notes.nix ]` (theme, nvf, zsh,
+  tmux, git) instead of the full `home/charlotte.nix` stack.
+- over ssh, nvf's clipboard switches to OSC 52 (`home/modules/nvf/00-options.nix`),
+  so yanks land in the local clipboard.
 
 ## builder
 
