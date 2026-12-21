@@ -29,7 +29,11 @@ in
 
     extraPlugins = {
       nightfox = {
-        package = pkgs.vimPlugins.nightfox-nvim;
+        # nixpkgs' require check loads nightfox.lib.vim.init on its own, which
+        # trips neovim 0.13's runtime (vim._watch); the plugin itself is fine.
+        package = pkgs.vimPlugins.nightfox-nvim.overrideAttrs (old: {
+          nvimSkipModules = (old.nvimSkipModules or [ ]) ++ [ "nightfox.lib.vim.init" ];
+        });
       };
     };
 
