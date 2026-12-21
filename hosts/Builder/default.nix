@@ -30,6 +30,15 @@ in
   # user in too.
   services.openssh.settings.AllowUsers = [ "nixbuild" ];
 
+  # Root from the WSL box as well (its key's comment says Charlie-Laptop),
+  # for `nh os switch --target-host`. Builder only, not profiles/server.nix,
+  # so it doesn't get root on the other servers. Added by hand on
+  # 2026-12-21; once this is deployed it can come out of
+  # /root/.ssh/authorized_keys.
+  users.users.root.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBnFx+q0WVS8KZ9TGb1ba5Q9BPfi8Q6ylLnCQ/cnD2P7 charlie@Charlie-Laptop"
+  ];
+
   users.users.nixbuild = {
     isNormalUser = true;
     description = "remote build target";
