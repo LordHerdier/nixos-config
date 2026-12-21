@@ -49,10 +49,16 @@ in
 
   nix.settings = {
     trusted-users = [ "nixbuild" ];
+    # 4 jobs x 3 cores = 12 compile threads, one per CPU. `cores = 0` (every
+    # job on every core) meant up to 48 and ran the CT out of memory.
     max-jobs = 4;
-    cores = 0; # each job may use every core
+    cores = 3;
     # The disk is 120G: collect garbage mid-build instead of failing on it.
     min-free = 5 * 1024 * 1024 * 1024;
     max-free = 20 * 1024 * 1024 * 1024;
   };
+
+  # The CT is capped at 12G in Proxmox: throttle builds before they hit
+  # that, leaving headroom for harmonia and sshd.
+  systemd.services.nix-daemon.serviceConfig.MemoryHigh = "10G";
 }
