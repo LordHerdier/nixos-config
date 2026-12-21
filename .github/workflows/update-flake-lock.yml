@@ -8,6 +8,7 @@ on:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     permissions:
       contents: write
       pull-requests: write
@@ -20,8 +21,54 @@ jobs:
             experimental-features = nix-command flakes
 
       - uses: DeterminateSystems/update-flake-lock@v24
+        id: update
         with:
+          branch: update_flake_lock_action
           pr-title: "flake: weekly update"
           pr-labels: |
             dependencies
             automated
+
+      # Everything below describes what the bump changes. The PR already exists
+      # at this point, so a failure here must not fail the job.
+      - name: checkout base branch
+        if: steps.update.outputs.pull-request-number != ''
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: old
+
+      - name: checkout bumped branch
+        if: steps.update.outputs.pull-request-number != ''
+        uses: actions/checkout@v4
+        with:
+          ref: update_flake_lock_action
+          path: new
+
+      - name: build update report
+        id: report
+        if: steps.update.outputs.pull-request-number != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 old/.github/scripts/flake-update-report.py \
+            --old old --new new --out flake-update-report.md
+
+      - uses: actions/upload-artifact@v4
+        if: steps.report.outcome == 'success'
+        with:
+          name: flake-update-report
+          path: flake-update-report.md
+
+      - name: post report on the PR
+        if: steps.report.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.update.outputs.pull-request-number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          echo "" >> flake-update-report.comment.md
+          echo "[Full report and logs]($RUN_URL)" >> flake-update-report.comment.md
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" \
+            --body-file flake-update-report.comment.md --edit-last --create-if-none
