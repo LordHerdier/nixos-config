@@ -17,6 +17,7 @@
     ./modules/direnv.nix
     ./modules/zsh
     ./modules/tmux
+    ./modules/opencode.nix
     ./modules/spotify-player.nix
     ./modules/wiremix.nix
     ./modules/cmus.nix
