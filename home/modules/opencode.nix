@@ -23,9 +23,10 @@ in
   programs.opencode = {
     enable = true;
 
-    # Leave ~/.config/opencode/opencode.json writable by opencode; these
-    # settings are layered on top through OPENCODE_CONFIG.
-    mutableSettings = true;
+    # Write ~/.config/opencode/opencode.json directly. The mutable mode loads
+    # its file through OPENCODE_CONFIG, which the long-lived background
+    # service (`opencode serve --service`) never sees once it is running.
+    mutableSettings = false;
 
     settings = {
       experimental.identities = true;
