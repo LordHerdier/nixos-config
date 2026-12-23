@@ -8,10 +8,11 @@
     defaultUser = "charlotte";
     startMenuLaunchers = true;
 
-    wslConf = {
-      interop.appendWindowsPath = false;
-      network.generateResolvConf = false;
-    };
+    # resolv.conf is left to WSL: with DNS tunneling it points at
+    # 10.255.255.254, which forwards to the Windows resolver, so tailnet
+    # (MagicDNS) names resolve and the servers follow whatever network
+    # Windows is on.
+    wslConf.interop.appendWindowsPath = false;
   };
 
   # WSL has no display manager/seat to start the user systemd instance, so
