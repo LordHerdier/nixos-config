@@ -13,7 +13,17 @@
 
 {
   config.vim.extraPlugins.vim-tpipeline = {
-    package = pkgs.vimPlugins.vim-tpipeline;
+    # v1.1 passes "\x1f" as nvim_eval_statusline's fillchar, which neovim
+    # 0.13 rejects, so every redraw errors. Upstream's fix landed after
+    # v1.1; drop this once nixpkgs ships a newer release.
+    package = pkgs.vimPlugins.vim-tpipeline.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [
+        (pkgs.fetchpatch {
+          url = "https://github.com/vimpostor/vim-tpipeline/commit/b6e9cc1b5e301305ba72f3e9d644e7b20c6a7fef.patch";
+          hash = "sha256-pdteNP+RdGtdJAMbDt/dwX8yDLpOT7Epen0XkcU/Xbs=";
+        })
+      ];
+    });
   };
 
   config.vim.globals = {
