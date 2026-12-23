@@ -56,6 +56,8 @@ in
           "lfm2.5-8b-a1b-hermes-agentic-coder-abliterated-v3" =
             model "LFM2.5 8B Hermes Agentic Coder" 128000
               false;
+          "devstral-small-2-2512" = model "Devstral Small 2" 262144 true;
+          "unsloth/DeepSeek-V4.1-Flash-1214-GGUF" = model "DeepSeek V4.1 Flash" 262144 true;
         };
       };
 
