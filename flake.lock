@@ -324,11 +324,11 @@
         "rev": "20bea3e7daafe7431ca7b7558e3b11c04366fa3d",
         "revCount": 10,
         "type": "git",
-        "url": "file:///home/charlotte/Documents/code/lupa"
+        "url": "ssh://git@git.lorscapa.com:2222/LordHerdier/lupa.git"
       },
       "original": {
         "type": "git",
-        "url": "file:///home/charlotte/Documents/code/lupa"
+        "url": "ssh://git@git.lorscapa.com:2222/LordHerdier/lupa.git"
       }
     },
     "mnw": {

@@ -38,8 +38,10 @@
 
     hacky-launcher.url = "git+https://git.lorscapa.com/LordHerdier/hacky-launcher.git";
     hacky-launcher.inputs.nixpkgs.follows = "nixpkgs";
-    # Local checkout until the repo is pushed to git.lorscapa.com.
-    lupa.url = "git+file:///home/charlotte/Documents/code/lupa";
+    # Private repo: fetched over ssh with your key, so evaluate as yourself
+    # (`nh os switch`). A root-run `sudo nixos-rebuild` can't fetch it unless
+    # the locked revision is already in the store.
+    lupa.url = "git+ssh://git@git.lorscapa.com:2222/LordHerdier/lupa.git";
     lupa.inputs.nixpkgs.follows = "nixpkgs";
 
     forgejo-cli.url = "git+https://codeberg.org/forgejo-contrib/forgejo-cli";
