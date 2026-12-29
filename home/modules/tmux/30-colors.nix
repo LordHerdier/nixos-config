@@ -86,8 +86,12 @@ in
     # Every server, not just the one this shell is in. Stale sockets just
     # fail to connect.
     reload = ''
-      for sock in "''${TMUX_TMPDIR:-/tmp}/tmux-$(id -u)"/*; do
-        [ -S "$sock" ] && tmux -S "$sock" source-file "${config.my.theme.runtime.active}/tmux.conf"
+      # TMUX_TMPDIR is only set in shells under tmux, not in e.g. the
+      # compositor that runs `theme-set wal`, so also try the runtime dir.
+      for dir in "''${TMUX_TMPDIR:-}" "''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" /tmp; do
+        for sock in "$dir/tmux-$(id -u)"/*; do
+          [ -S "$sock" ] && tmux -S "$sock" source-file "${config.my.theme.runtime.active}/tmux.conf"
+        done
       done
     '';
     runtimeInputs = [ pkgs.tmux ];
