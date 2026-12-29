@@ -38,6 +38,10 @@
 
     hacky-launcher.url = "git+https://git.lorscapa.com/LordHerdier/hacky-launcher.git";
     hacky-launcher.inputs.nixpkgs.follows = "nixpkgs";
+    # Local checkout until the repo is pushed to git.lorscapa.com.
+    lupa.url = "git+file:///home/charlotte/Documents/code/lupa";
+    lupa.inputs.nixpkgs.follows = "nixpkgs";
+
     forgejo-cli.url = "git+https://codeberg.org/forgejo-contrib/forgejo-cli";
     forgejo-cli.inputs.nixpkgs.follows = "nixpkgs";
 

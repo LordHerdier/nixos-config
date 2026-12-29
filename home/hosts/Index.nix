@@ -12,6 +12,7 @@
     ../modules/easyeffects.nix
     ../modules/easyeffects-presets.nix
     ../modules/gtk-theme.nix
+    ../modules/lupa.nix
   ];
 
   my.theme.default = lib.mkForce "halloween";
