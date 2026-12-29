@@ -311,26 +311,6 @@
         "type": "github"
       }
     },
-    "lupa": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798580921,
-        "narHash": "sha256-7C8YgeUWLnQn78CF828AqwOE0dNcuk4ipA1z/FNTKyc=",
-        "ref": "refs/heads/main",
-        "rev": "20bea3e7daafe7431ca7b7558e3b11c04366fa3d",
-        "revCount": 10,
-        "type": "git",
-        "url": "ssh://git@git.lorscapa.com:2222/LordHerdier/lupa.git"
-      },
-      "original": {
-        "type": "git",
-        "url": "ssh://git@git.lorscapa.com:2222/LordHerdier/lupa.git"
-      }
-    },
     "mnw": {
       "locked": {
         "lastModified": 1784154424,
@@ -512,7 +492,6 @@
         "home-manager": "home-manager",
         "hyprCRT-shader": "hyprCRT-shader",
         "luciole": "luciole",
-        "lupa": "lupa",
         "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs_2",
