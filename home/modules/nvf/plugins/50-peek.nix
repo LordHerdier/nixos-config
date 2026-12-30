@@ -35,7 +35,7 @@ let
     '';
 
     outputHashMode = "recursive";
-    outputHash = "sha256-d3CLAd6WXZgRmDYNDnE5bLGkMlmoV/jgiJuMuq141q0=";
+    outputHash = "sha256-nI2K0UFTF9TvNjCgZv2W1SJFDrOHnaSJjC429vKXEY8=";
   };
 
   peekNvim = pkgs.vimPlugins.peek-nvim.overrideAttrs (old: {
