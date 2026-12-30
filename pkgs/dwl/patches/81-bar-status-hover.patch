@@ -68,7 +68,7 @@ index 38a6942..a50daaf 100644
  		bx = sblocks[i].centre ? &cx0 : &x;
  		if (cx >= *bx && cx < *bx + w)
  			return &sblocks[i];
-@@ -2153,6 +2156,35 @@ statusblockat(Monitor *m, double cx)
+@@ -2153,6 +2156,38 @@ statusblockat(Monitor *m, double cx)
  	return NULL;
  }
  
@@ -90,7 +90,10 @@ index 38a6942..a50daaf 100644
 +	StatusBlock *sb = NULL;
 +	int idx;
 +
-+	if (!locked && !exclusive_focus && selmon &&
++	/* cleanupmon frees selmon->drw, then removes the output from the
++	 * layout, and that runs updatemons -> arrange -> motionnotify before
++	 * closemon moves selmon; wlr_output->data is cleared first */
++	if (!locked && !exclusive_focus && selmon && selmon->wlr_output->data &&
 +		(node = wlr_scene_node_at(&layers[LyrBottom]->node, cursor->x, cursor->y, NULL, NULL)) &&
 +		(buffer = wlr_scene_buffer_from_node(node)) && buffer == selmon->scene_buffer)
 +		sb = statusblockat(selmon, (cursor->x - selmon->m.x) * selmon->wlr_output->scale);
