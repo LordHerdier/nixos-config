@@ -14,7 +14,11 @@
       (ansible.overrideAttrs (old: {
         propagatedBuildInputs = old.propagatedBuildInputs ++ [ python3Packages.paramiko ];
       }))
-      binwalk
+      # nixpkgs' uefi-firmware-parser renames the uefi_firmware package,
+      # which pythonMetadataCheckPhase (Dec 2026) rejects; drop once fixed.
+      (binwalk.override {
+        uefi-firmware-parser = uefi-firmware-parser.overrideAttrs { dontCheckPythonMetadata = true; };
+      })
       concord
       deno # Peek nvim plugin requires this
       bun
