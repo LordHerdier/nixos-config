@@ -1,6 +1,11 @@
 inputs: final: prev: {
   concord = inputs.concord.packages.${final.stdenv.hostPlatform.system}.default;
 
+  # Pinned until nixpkgs' ollama-vulkan builds again -- see the
+  # nixpkgs-ollama input in flake.nix.
+  ollama-vulkan =
+    inputs.nixpkgs-ollama.legacyPackages.${final.stdenv.hostPlatform.system}.ollama-vulkan;
+
   # dwl with our config.h and patch stack -- see pkgs/dwl.
   # `prev` is passed explicitly because callPackage
   # would otherwise hand the override itself back in.
