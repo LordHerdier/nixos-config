@@ -9,7 +9,9 @@
       # audacity 4.0.0 fails to build against Qt 6.12 (QML AOT cache); use 3.x until fixed
       audacity_3
       # bitwarden-desktop
-      proton-vpn
+      # Its metadata names the project proton_vpn_gtk_app, which
+      # pythonMetadataCheckPhase (Dec 2026) rejects; drop once nixpkgs fixes it.
+      (proton-vpn.overrideAttrs { dontCheckPythonMetadata = true; })
       discord
       legcord
       loupe

@@ -3,6 +3,11 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Temporary: ollama-vulkan 0.40.26 fetches shaderc at build time and
+    # fails in the sandbox (not cached by Hydra either). Pinned to the last
+    # nixpkgs with a working 0.40.22; used by parts/overlay.nix. Drop it,
+    # and the overlay entry, once nixpkgs' ollama-vulkan builds again.
+    nixpkgs-ollama.url = "github:NixOS/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
 
     flake-parts.url = "github:hercules-ci/flake-parts";
     flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs";
