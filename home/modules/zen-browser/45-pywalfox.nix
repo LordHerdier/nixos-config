@@ -19,8 +19,13 @@
 { lib, pkgs, ... }:
 
 let
+  # nixpkgs names it pywalfox-native but the project's metadata says
+  # pywalfox, which trips pythonMetadataCheckPhase (added to nixpkgs in
+  # Dec 2026). Drop this override once nixpkgs fixes the package.
+  pywalfox = pkgs.pywalfox-native.overrideAttrs { dontCheckPythonMetadata = true; };
+
   host = pkgs.writeShellScript "pywalfox-host" ''
-    exec ${lib.getExe pkgs.pywalfox-native} start
+    exec ${lib.getExe pywalfox} start
   '';
 
   manifest = pkgs.writeTextDir "lib/mozilla/native-messaging-hosts/pywalfox.json" (
@@ -51,7 +56,7 @@ in
   # reads ~/.cache/wal, which is stale under any other theme.
   my.theme.fragments.zen.reload = ''
     if [ "''${THEME_NAME:-}" = wal ]; then
-      ${lib.getExe pkgs.pywalfox-native} update
+      ${lib.getExe pywalfox} update
     fi
   '';
 }
